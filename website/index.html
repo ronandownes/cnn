@@ -25,6 +25,20 @@
     .cnn-intro .cnn-figure a{display:inline-block;margin-top:.35rem;color:#205d98;text-decoration:underline}
     @media(max-width:740px){.cnn-intro .hero-grid{grid-template-columns:1fr}.cnn-intro .cnn-figure{max-width:33rem}}
   </style>
+  <style>
+    #benchmark .benchmark-heading{margin-bottom:1rem}
+    #benchmark .stepper{margin-bottom:.65rem}
+    #benchmark .benchmark-results{align-items:start}
+    #benchmark .benchmark-results>.chart-box{height:clamp(300px,54svh,410px);padding:clamp(.65rem,1.4vw,1.15rem)}
+    #benchmark .benchmark-results>.panel{padding:clamp(.75rem,1.5vw,1.25rem)}
+    #benchmark .visual-identity{padding:.35rem .7rem;margin-bottom:.5rem}
+    #benchmark .compact-matrix{max-width:31rem;margin:.5rem auto}
+    #benchmark .matrix-cells>div{min-height:clamp(64px,11svh,88px)}
+    #benchmark .matrix-cells b{font-size:clamp(1.3rem,2.1vw,1.9rem)}
+    #benchmark .benchmark-reading{margin-top:.7rem;padding-top:.55rem;border-top:1px solid var(--line)}
+    #benchmark .benchmark-reading h3{margin:0 0 .22rem;font-size:1.04rem}
+    #benchmark .benchmark-reading p{margin:0;font-size:.92rem}
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -93,9 +107,9 @@
       <p class="cnn-kicker">Deep learning with the Stanford Dogs dataset</p>
       <p class="lede">A six-model benchmark, from preparing the images to checking what the models learned.</p>
       <div class="buttons" aria-label="Start exploring">
-        <a class="btn" href="#context">Introduction</a>
+        <a class="btn" href="#context">Start with the Irish context</a>
         <a class="btn" href="#data">Methodology</a>
-        <a class="btn primary" href="#benchmark">Results</a>
+        <a class="btn primary" href="#benchmark">Explore the results</a>
       </div>
       <p class="byline">Ronan Downes · MSc Data Analytics · CCT College Dublin · 2026</p>
     </div>
@@ -118,7 +132,7 @@
           <text x="50" y="107">Image</text><text x="163" y="107">Convolution</text><text x="276" y="107">Features</text><text x="389" y="107">Class scores</text>
         </g>
       </svg>
-      <figcaption>Filters pick up local patterns. Later layers combine them into features the classifier can use.<br><a href="theory.html#cnn">Explore CNN foundations</a></figcaption>
+      <figcaption>A small learned filter slides across the image to produce a feature map. Deeper layers combine these patterns into features the classifier can use.<br><a href="theory.html#cnn">Explore CNN foundations</a> · <a href="theory.html#architectures">Explore the architectures</a></figcaption>
     </figure>
   </div>
 </section>
@@ -305,9 +319,10 @@
     <div class="benchmark-results">
       <div id="benchmarkMetricsVisual" class="chart-box expandable-visual labelled-visual" role="button" tabindex="0" aria-label="Enlarge benchmark metrics chart"><div class="visual-identity"><small>TEST METRICS</small><strong id="benchmarkMetricsModel"></strong></div><div class="canvas-stage"><canvas id="benchmarkChart"></canvas></div></div>
       <aside id="benchmarkMatrixVisual" class="panel result-panel expandable-visual" role="button" tabindex="0" aria-label="Enlarge benchmark confusion matrix">
-        <div class="visual-identity"><small>CONFUSION MATRIX</small><strong id="benchmarkMatrixModel"></strong></div><h3 id="headline"></h3><p id="commentary"></p>
+        <div class="visual-identity"><small>CONFUSION MATRIX</small><strong id="benchmarkMatrixModel"></strong></div>
         <div id="benchmarkMatrix" class="compact-matrix" aria-live="polite"></div>
         <a class="matrix-help" href="metrics.html#confusion-matrix">How to read this matrix →</a>
+        <div class="benchmark-reading"><h3 id="headline"></h3><p id="commentary"></p></div>
       </aside>
     </div>
     <div id="benchmarkCurveVisual" class="curve-strip expandable-visual" role="button" tabindex="0" aria-label="Enlarge benchmark learning curves"><div class="curve-strip-heading"><div><small>TRAINING HISTORY</small><h3 id="benchmarkCurveTitle"></h3></div><a href="learning-curves.html#project-curves">How to interpret this plot →</a></div><img id="benchmarkCurveImage" alt=""></div>
