@@ -10,6 +10,21 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
   <script src="app.js?v=20260724-25" defer></script>
   <script src="navigation.js?v=20260723-13" defer></script>
+  <style>
+    .cnn-intro.hero{padding:clamp(1.7rem,4vw,3.8rem) 0}
+    .cnn-intro .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,3.2rem)}
+    .cnn-intro h1{font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.13;letter-spacing:-.03em;margin:.45rem 0 .45rem;text-wrap:balance}
+    .cnn-intro .cnn-kicker{font-size:clamp(1rem,1.8vw,1.18rem);margin:0;color:var(--muted)}
+    .cnn-intro .lede{font-size:1rem;margin:.75rem 0 1rem}
+    .cnn-intro .buttons{gap:.55rem;margin:.8rem 0 0}
+    .cnn-intro .buttons .btn{font-size:.9rem;padding:.54rem .8rem}
+    .cnn-intro .byline{margin:1rem 0 0}
+    .cnn-intro .cnn-figure{margin:0;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:1rem;background:#fff;box-shadow:var(--shadow);min-width:0}
+    .cnn-intro .cnn-figure svg{width:100%;height:auto;display:block;margin:.35rem 0}
+    .cnn-intro .cnn-figure figcaption{font-size:.9rem;color:var(--muted)}
+    .cnn-intro .cnn-figure a{display:inline-block;margin-top:.35rem;color:#205d98;text-decoration:underline}
+    @media(max-width:740px){.cnn-intro .hero-grid{grid-template-columns:1fr}.cnn-intro .cnn-figure{max-width:33rem}}
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -70,21 +85,41 @@
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero cnn-intro">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">MSc Data Analytics · Computer Vision Learning Site</p>
-      <h1>Restricted Dog Breed Classification <span>Using Deep Learning</span> and the <span>Stanford Dogs Dataset</span></h1>
-      <p class="lede">Explore the Irish context, the dataset and a six-model transfer-learning benchmark—then learn how CNNs developed and how vision moved toward Transformers.</p>
-      <div class="buttons"><a class="btn primary" href="#benchmark">Explore the Results</a><a class="btn" href="#context">Start with the Irish context</a></div>
+      <p class="eyebrow">MSc Data Analytics · Computer Vision</p>
+      <h1>Restricted Dog Breed Classification</h1>
+      <p class="cnn-kicker">Deep learning with the Stanford Dogs dataset</p>
+      <p class="lede">A six-model benchmark, from preparing the images to checking what the models learned.</p>
+      <div class="buttons" aria-label="Start exploring">
+        <a class="btn" href="#context">Introduction</a>
+        <a class="btn" href="#data">Methodology</a>
+        <a class="btn primary" href="#benchmark">Results</a>
+      </div>
       <p class="byline">Ronan Downes · MSc Data Analytics · CCT College Dublin · 2026</p>
     </div>
-    <aside class="hero-map" aria-label="Learning journey">
-      <div><small>2009</small><b>ImageNet</b><span>Scale changes the problem</span></div>
-      <i>↓</i><div><small>2012</small><b>AlexNet</b><span>Deep CNN breakthrough</span></div>
-      <i>↓</i><div><small>2014–17</small><b>CNN race</b><span>Depth, residuals, efficiency</span></div>
-      <i>↓</i><div class="accent"><small>2020</small><b>ViT</b><span>Attention reaches vision</span></div>
-    </aside>
+    <figure class="cnn-figure">
+      <strong>How a CNN classifies an image</strong>
+      <svg viewBox="0 0 440 128" role="img" aria-labelledby="cnn-overview-title cnn-overview-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="cnn-overview-title">From image to prediction</title>
+        <desc id="cnn-overview-desc">Convolution filters learn local patterns. Later layers combine them into features. The classifier uses those features to produce class scores.</desc>
+        <g fill="#eaf3fc" stroke="#a9c5df">
+          <rect x="4" y="12" width="92" height="70" rx="8"/><rect x="117" y="12" width="92" height="70" rx="8"/><rect x="230" y="12" width="92" height="70" rx="8"/><rect x="343" y="12" width="92" height="70" rx="8"/>
+        </g>
+        <g fill="none" stroke="#286ca9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M101 47h11m-5-5 5 5-5 5m107-5h11m-5-5 5 5-5 5m107-5h11m-5-5 5 5-5 5"/>
+          <rect x="29" y="27" width="42" height="40" rx="3"/><path d="M33 59l11-12 8 7 11-13 6 6"/><circle cx="42" cy="37" r="3"/>
+          <path d="M146 30h34v34h-34z M157 30v34m12-34v34m-23-23h34m-34 12h34"/>
+          <rect x="259" y="30" width="29" height="29" rx="2"/><path d="M264 63h29V35m-24 33h29V40"/>
+          <path d="M367 66V29m0 37h45"/><path d="M378 58V46m10 12V34m10 24V51" stroke-width="5"/>
+        </g>
+        <g fill="#162d49" font-size="15" font-weight="650" font-family="system-ui,sans-serif" text-anchor="middle">
+          <text x="50" y="107">Image</text><text x="163" y="107">Convolution</text><text x="276" y="107">Features</text><text x="389" y="107">Class scores</text>
+        </g>
+      </svg>
+      <figcaption>Filters pick up local patterns. Later layers combine them into features the classifier can use.<br><a href="theory.html#cnn">Explore CNN foundations</a></figcaption>
+    </figure>
   </div>
 </section>
 
